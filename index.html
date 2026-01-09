@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Arduino Kutu Açılımı</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Sahne Alanı */
+        #sahne {
+            text-align: center;
+            width: 80%;
+        }
+
+        /* Kapalı Kutu Stili */
+        #kapali-kutu {
+            cursor: pointer;
+            transition: transform 0.3s;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        #kapali-kutu:hover {
+            transform: scale(1.05);
+        }
+
+        /* Kutu Açılınca Çıkan İçerik Alanı (Başlangıçta gizli) */
+        #kutu-icerigi {
+            display: none; /* Başlangıçta görünmez */
+            display: flex; /* Görününce yan yana dizilsinler diye */
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Her bir parçanın kutusu */
+        .parca-kutusu {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 200px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Poşet Resimleri */
+        .poset-resmi {
+            width: 150px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .poset-resmi:hover {
+            opacity: 0.8;
+        }
+
+        /* Parça Detayları (Başlangıçta gizli, poşet tıklanınca açılacak) */
+        .urun-detay {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .urun-resmi {
+            width: 100%;
+            height: auto;
+            border-bottom: 2px solid #00979D;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .aciklama {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Animasyon */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="sahne">
+    
+    <!-- 1. AŞAMA: KAPALI KUTU -->
+    <!-- Buraya kapalı kutu resmini koyacaksın -->
+    <div id="kapali-kutu" onclick="kutuyuAc()">
+        <img src="kutu_kapali.jpg" alt="Kutuya Tıkla Aç" style="width:100%">
+        <h2>Kutuyu Açmak İçin Tıkla!</h2>
+    </div>
+
+    <!-- 2. AŞAMA: KUTU İÇERİĞİ (POŞETLER) -->
+    <!-- Bu alan başlangıçta gizli, tıklayınca görünür olacak -->
+    <div id="kutu-icerigi" style="display:none;">
+
+        <!-- PARÇA 1 -->
+        <div class="parca-kutusu">
+            <!-- Poşet Görünümü -->
+            <img id="poset1" class="poset-resmi" src="poset.jpg" onclick="parcayiAc(1)" alt="Poşet 1">
+            
+            <!-- Açılmış Parça Görünümü -->
+            <div id="detay1" class="urun-detay">
+                <img src="arduino_uno.jpg" class="urun-resmi" alt="Arduino Uno">
+                <h3>Arduino Uno</h3>
+                <p class="aciklama">Bu kart projenin beynidir. Kodları içine yükleriz ve devreyi yönetir.</p>
+            </div>
+        </div>
+
+        <!-- PARÇA 2 -->
+        <div class="parca-kutusu">
+            <!-- Poşet Görünümü -->
+            <img id="poset2" class="poset-resmi" src="poset.jpg" onclick="parcayiAc(2)" alt="Poşet 2">
+            
+            <!-- Açılmış Parça Görünümü -->
+            <div id="detay2" class="urun-detay">
+                <img src="sensor.jpg" class="urun-resmi" alt="Mesafe Sensörü">
+                <h3>Mesafe Sensörü</h3>
+                <p class="aciklama">Ses dalgaları göndererek engelleri algılar. Robot gözü gibidir.</p>
+            </div>
+        </div>
+
+        <!-- PARÇA 3 -->
+        <div class="parca-kutusu">
+            <!-- Poşet Görünümü -->
+            <img id="poset3" class="poset-resmi" src="poset.jpg" onclick="parcayiAc(3)" alt="Poşet 3">
+            
+            <!-- Açılmış Parça Görünümü -->
+            <div id="detay3" class="urun-detay">
+                <img src="led.jpg" class="urun-resmi" alt="LED Lamba">
+                <h3>LED Diyot</h3>
+                <p class="aciklama">Elektrik verildiğinde ışık saçar. Uyarı veya süsleme için kullanılır.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Kutuyu açan fonksiyon
+    function kutuyuAc() {
+        document.getElementById('kapali-kutu').style.display = 'none'; // Kutuyu gizle
+        document.getElementById('kutu-icerigi').style.display = 'flex'; // İçeriği göster
+    }
+
+    // Poşeti açıp parçayı gösteren fonksiyon
+    function parcayiAc(numara) {
+        // Tıklanan poşeti gizle
+        document.getElementById('poset' + numara).style.display = 'none';
+        // İlgili detay kısmını (resim+yazı) göster
+        document.getElementById('detay' + numara).style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
